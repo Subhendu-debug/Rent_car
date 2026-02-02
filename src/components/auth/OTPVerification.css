@@ -1,0 +1,199 @@
+.otp-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease;
+}
+
+.otp-modal {
+    background: rgba(26, 26, 26, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 2.5rem;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: slideUp 0.4s var(--smooth);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.otp-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.otp-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.otp-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.otp-subtitle {
+    color: #999;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.otp-email {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.otp-input-container {
+    margin: 2rem 0;
+}
+
+.otp-input {
+    width: 100%;
+    padding: 1.25rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: white;
+    font-size: 1.5rem;
+    text-align: center;
+    letter-spacing: 0.5em;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.otp-input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(255, 62, 0, 0.1);
+}
+
+.otp-input::placeholder {
+    letter-spacing: normal;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.otp-timer {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    color: #999;
+}
+
+.otp-timer.warning {
+    color: #f59e0b;
+}
+
+.otp-timer.expired {
+    color: #f87171;
+}
+
+.otp-error {
+    background: rgba(248, 113, 113, 0.1);
+    border: 1px solid rgba(248, 113, 113, 0.3);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    color: #f87171;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.otp-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.verify-btn {
+    padding: 1rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.verify-btn:hover:not(:disabled) {
+    background: #ff5722;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(255, 62, 0, 0.3);
+}
+
+.verify-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.resend-btn {
+    padding: 0.75rem;
+    background: transparent;
+    color: #999;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.resend-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-light);
+    border-color: var(--primary);
+}
+
+.resend-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cancel-btn {
+    padding: 0.75rem;
+    background: transparent;
+    color: #f87171;
+    border: 1px solid rgba(248, 113, 113, 0.3);
+    border-radius: 12px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cancel-btn:hover {
+    background: rgba(248, 113, 113, 0.1);
+}
+
+@media (max-width: 768px) {
+    .otp-modal {
+        padding: 2rem;
+    }
+
+    .otp-input {
+        font-size: 1.25rem;
+    }
+}
